@@ -1,0 +1,13 @@
+The app has 3 major components :
+    1. Embedding Services (FastAPI)
+    2. Orchestrator (Express.js)
+    3. MongoDB Atlas Vector DB
+
+The distilledgpt2 model has been used for this app as llm and all-MiniLM-L6-v2 as the embedding model.
+It is trained of a set of QnA question wil the least training loss of 0.8 the adapter can be found in the trained_adapter/adapter directory.
+
+We have a full ingestion pipeline for inserting bulk docs to the vector DB with errors and duplicates being ignored.
+
+For now all the required features are implemented chunking function is available but not implemented as the data set is very small.
+
+Now in the chat function the model can answer the query from the provided context from the vector DB and also from the finetuned QnA.

@@ -1,0 +1,26 @@
+version: "3.9"
+services:
+  embedding_service:
+    build: ./services/embedding_service
+    container_name: embedding_service
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./services/embedding_service:/app
+      - /app/__pycache__
+      - ./datasets:/app/datasets
+      - ./trained_adapter:/app/trained_adapter
+      - ./scripts:/app/scripts
+    
+
+  orchestrator:
+    build: ./services/orchestrator
+    container_name: orchestrator
+    ports:
+      - "3000:3000"
+    depends_on:
+      - embedding_service
+    volumes:
+      - ./services/orchestrator:/app       # Mount local code
+      - /app/node_modules       # Prevent overwriting node_modules
+    

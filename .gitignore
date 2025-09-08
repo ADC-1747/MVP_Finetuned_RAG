@@ -1,0 +1,5 @@
+services/orchestractor/node_modules/
+services/embedding_service/app/services/__pycache__/
+services/embedding_service/__pycache__/
+services/embedding_service/app/__pycache__/
+services/embedding_service/app/routes/__pycache__/

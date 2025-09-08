@@ -1,0 +1,36 @@
+                 ┌────────────────────┐
+                 │   Raw Files         │
+                 │ (datasets/*./   │
+                 │  *.json with text)  │
+                 └────────┬────────────┘
+                          │
+                          ▼
+                 ┌────────────────────┐
+                 │ Ingest Script      │
+                 │ • Reads files      │
+                 │                    │
+                 │ • Creates unique   │
+                 │   doc IDs          │
+                 └────────┬───────────┘
+                          │
+                          ▼
+                 ┌────────────────────┐
+                 │ FastAPI Endpoint   │
+                 │ /bulk_embed        │
+                 │ • Accepts batch    │
+                 │ • Checks existing  │
+                 │   IDs for          │
+                 │   idempotency      │
+                 │ • Calls embedding  │
+                 │   service          │
+                 └────────┬───────────┘
+                          │
+                          ▼
+                 ┌────────────────────┐
+                 │ MongoDB Atlas      │
+                 │ Vector Store       │
+                 │ • Stores doc       │
+                 │   embeddings       │
+                 │ • Cosine search to │
+                 │   search docs      │
+                 └─────────────────── ┘
